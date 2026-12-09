@@ -43,17 +43,36 @@ export default function CarritoDrawer({
 
   // Arranca en true para que el servidor y el navegador pinten lo mismo; el
   // efecto de abajo lo corrige apenas monta.
-  const [tomandoPedidos, setTomandoPedidos] = useState(true);
+  const [enHorario, setEnHorario] = useState(true);
 
   // Se vuelve a mirar cada tanto: alguien puede tener el carrito abierto a las
   // 19:58 y terminar de cargarlo pasadas las 20, y sería raro que le siga
   // diciendo que está cerrado.
   useEffect(() => {
-    const revisar = () => setTomandoPedidos(estaAbierto());
+    const revisar = () => setEnHorario(estaAbierto());
     revisar();
     const reloj = setInterval(revisar, 30_000);
     return () => clearInterval(reloj);
   }, []);
+
+  // "Hoy no abrimos": lo marca el local desde la caja. Se consulta al abrir el
+  // carrito y cada tanto, para que el cliente lo sepa antes de armar el pedido.
+  const [cerradoHoy, setCerradoHoy] = useState(false);
+  useEffect(() => {
+    if (!abierto) return;
+    let vigente = true;
+    const consultar = () =>
+      fetch(`/api/local-estado?local=${local.id}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d: { cerradoHoy: boolean }) => { if (vigente) setCerradoHoy(d.cerradoHoy); })
+        .catch(() => {}); // si falla, el servidor igual rechaza el pedido
+    consultar();
+    const reloj = setInterval(consultar, 30_000);
+    return () => { vigente = false; clearInterval(reloj); };
+  }, [abierto, local.id]);
+
+  // Se toman pedidos sólo dentro del horario Y si el local no cerró por hoy.
+  const tomandoPedidos = enHorario && !cerradoHoy;
 
   useEffect(() => {
     if (!abierto) return;
@@ -112,6 +131,7 @@ export default function CarritoDrawer({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           local: local.id,
+          origen: "sitio",
           cliente: cliente.trim(),
           telefono: telefono.trim(),
           modalidad,
@@ -407,7 +427,7 @@ export default function CarritoDrawer({
 
             {!tomandoPedidos && (
               <p className="mb-3 rounded border border-red-primary bg-red-primary/10 px-4 py-3 text-center text-sm font-semibold text-red-primary">
-                🌙 {AVISO_CERRADO}
+                🌙 {cerradoHoy ? "Hoy no abrimos. ¡Te esperamos mañana!" : AVISO_CERRADO}
               </p>
             )}
 
@@ -427,7 +447,7 @@ export default function CarritoDrawer({
                 disabled={!tomandoPedidos}
                 className="w-full rounded bg-red-primary px-6 py-3 font-display text-lg text-white transition-colors hover:bg-red-logo disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {tomandoPedidos ? "HACER PEDIDO" : `CERRADO — ABRIMOS 20:00`}
+                {tomandoPedidos ? "HACER PEDIDO" : cerradoHoy ? "HOY NO ABRIMOS" : `CERRADO — ABRIMOS 20:00`}
               </button>
             ) : (
               <div className="space-y-2">

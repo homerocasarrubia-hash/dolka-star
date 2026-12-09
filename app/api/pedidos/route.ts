@@ -199,8 +199,15 @@ export async function POST(req: NextRequest) {
   }
 
   // Verificar si el local está marcado como cerrado para hoy.
-  // Los pedidos del sitio (sin cookie) se bloquean; mozo y caja pasan igual.
-  if (!esInternoRaw) {
+  // Los pedidos del sitio se bloquean; mozo y caja pasan igual. El carrito del
+  // sitio se identifica con `origen: "sitio"`: así un navegador que tiene la
+  // sesión de caja o mozo abierta (el celular del local, por ejemplo) también
+  // ve el cierre cuando pide desde el sitio, en vez de saltearlo por la cookie.
+  const vieneDelSitio =
+    typeof body === "object" && body !== null &&
+    (body as Record<string, unknown>).origen === "sitio";
+
+  if (!esInternoRaw || vieneDelSitio) {
     const localId = typeof body === "object" && body !== null
       ? (body as Record<string, unknown>).local
       : null;
