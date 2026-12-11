@@ -1,3 +1,4 @@
+import Image from "next/image";
 import CheckeredDivider from "@/components/CheckeredDivider";
 import ClubTabs from "@/components/ClubTabs";
 import { premios } from "@/data/premios";
@@ -25,8 +26,21 @@ export default function ClubPage() {
           ) : (
             <ul className="divide-y divide-ink/10">
               {premios.map((p) => (
-                <li key={p.nombre} className="flex items-baseline justify-between gap-4 py-3">
-                  <span>
+                <li key={p.nombre} className="flex items-center justify-between gap-4 py-3">
+                  <div className="shrink-0 w-16 h-16 bg-cream rounded-md overflow-hidden flex items-center justify-center text-3xl">
+                    {p.imagen ? (
+                      <Image
+                        src={p.imagen}
+                        alt={p.nombre}
+                        width={200}
+                        height={200}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <span aria-hidden>🥤</span>
+                    )}
+                  </div>
+                  <span className="flex-1 min-w-0">
                     <span className="font-display text-lg text-ink">{p.nombre}</span>
                     {p.descripcion && (
                       <span className="block font-body text-sm text-ink/60">{p.descripcion}</span>

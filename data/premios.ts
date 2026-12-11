@@ -10,12 +10,13 @@ export type Premio = {
   nombre: string;
   descripcion?: string;
   puntos: number;
+  imagen?: string;
 };
 
 export const premios: Premio[] = [
   { nombre: "Pepsi (lata)", puntos: 6500 },
-  { nombre: "Papas comunes", puntos: 6500 },
-  { nombre: "Pollo frito", puntos: 11000 },
-  { nombre: "Hamburguesa simple", puntos: 11000 },
-  { nombre: "Lomo o milanesa simple", puntos: 16000 },
+  { nombre: "Papas comunes", puntos: 6500, imagen: "/assets/papas-nuggets/papas-comunes.png" },
+  { nombre: "Pollo frito", puntos: 11000, imagen: "/assets/papas-nuggets/pollo-frito.png" },
+  { nombre: "Hamburguesa simple", puntos: 11000, imagen: "/assets/burgers/dolka-simple.png" },
+  { nombre: "Lomo o milanesa simple", puntos: 16000, imagen: "/assets/lomos/lomo-clasico.png" },
 ];
