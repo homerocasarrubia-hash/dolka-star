@@ -1,11 +1,9 @@
 import CheckeredDivider from "@/components/CheckeredDivider";
 import ClubTabs from "@/components/ClubTabs";
 import { premios } from "@/data/premios";
-import { formatearPuntos, TASA_PUNTOS } from "@/lib/club";
+import { formatearPuntos } from "@/lib/club";
 
 export default function ClubPage() {
-  const porcentaje = Math.round(TASA_PUNTOS * 100);
-
   return (
     <>
       <CheckeredDivider />
@@ -19,19 +17,6 @@ export default function ClubPage() {
         <ClubTabs />
 
         <div className="mt-12 rounded-lg bg-white p-8 shadow-sm">
-          <h2 className="font-display text-2xl text-ink mb-3 uppercase">Cómo funciona</h2>
-          <ol className="font-body text-ink/70 space-y-2 list-decimal pl-5 leading-relaxed">
-            <li>Te registrás con tu WhatsApp.</li>
-            <li>
-              En cada compra sumás el {porcentaje}% del total en puntos: gastando $10.000 ganás{" "}
-              {formatearPuntos(Math.floor(10_000 * TASA_PUNTOS))} puntos.
-            </li>
-            <li>Avisá que sos del club al pedir, en el local o por delivery.</li>
-            <li>Consultás tu saldo cuando quieras en “Mis puntos”.</li>
-          </ol>
-        </div>
-
-        <div className="mt-6 rounded-lg bg-white p-8 shadow-sm">
           <h2 className="font-display text-2xl text-ink mb-3 uppercase">Premios</h2>
           {premios.length === 0 ? (
             <p className="font-body text-ink/70">
@@ -55,6 +40,15 @@ export default function ClubPage() {
             </ul>
           )}
         </div>
+        <div className="mt-6 rounded-lg bg-white p-8 shadow-sm">
+          <h2 className="font-display text-2xl text-ink mb-3 uppercase">Cómo funciona</h2>
+          <ol className="font-body text-ink/70 space-y-2 list-decimal pl-5 leading-relaxed">
+            <li>Te registrás con tu WhatsApp.</li>
+            <li>Avisá que sos del club al pedir, en el local o por delivery.</li>
+            <li>Consultás tu saldo cuando quieras en “Mis puntos”.</li>
+          </ol>
+        </div>
+
       </section>
       <CheckeredDivider />
     </>
