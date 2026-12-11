@@ -155,11 +155,11 @@ export const menu: MenuCategoria[] = [
     id: "papas-nuggets",
     label: "Papas y Nuggets",
     items: [
-      { nombre: "Papas Comunes", precio: 6000 },
-      { nombre: "Papas Cheddar y Bacon", precio: 10000 },
-      { nombre: "Papas Peruanas", descripcion: "Con jamón, queso, huevo, cebolla de verdeo", precio: 10000 },
-      { nombre: "Pollo Frito", precio: 12500 },
-      { nombre: "Flamin Chicken", descripcion: "Pollo rebozado en Flamin's Hot o Doritos picantes", precio: 15000 },
+      { nombre: "Papas Comunes", precio: 6000, imagen: "/assets/papas-nuggets/papas-comunes.png" },
+      { nombre: "Papas Cheddar y Bacon", precio: 10000, imagen: "/assets/papas-nuggets/papas-cheddar-y-bacon.png" },
+      { nombre: "Papas Peruanas", descripcion: "Con jamón, queso, huevo, cebolla de verdeo", precio: 10000, imagen: "/assets/papas-nuggets/papas-peruanas.png" },
+      { nombre: "Pollo Frito", precio: 12500, imagen: "/assets/papas-nuggets/pollo-frito.png" },
+      { nombre: "Flamin Chicken", descripcion: "Pollo rebozado en Flamin's Hot o Doritos picantes", precio: 15000, imagen: "/assets/papas-nuggets/flamin-chicken.png" },
     ],
   },
   {
