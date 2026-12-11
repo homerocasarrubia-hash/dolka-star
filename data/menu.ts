@@ -130,12 +130,12 @@ export const menu: MenuCategoria[] = [
     label: "Milanesa al Plato",
     nota: "Todas a $14.000",
     items: [
-      { nombre: "Mila Napolitana", precio: 14000, ...guarnicion },
-      { nombre: "Mila Cheddar y Bacon", precio: 14000, ...guarnicion },
-      { nombre: "Mila Mexicana", precio: 14000, ...guarnicion },
-      { nombre: "Mila Roquefort", precio: 14000, ...guarnicion },
-      { nombre: "Mila a Caballo", precio: 14000, ...guarnicion },
-      { nombre: "Mila Doble Muzzarella", precio: 14000, ...guarnicion },
+      { nombre: "Mila Napolitana", precio: 14000, imagen: "/assets/milanesas/mila-napolitana.png", ...guarnicion },
+      { nombre: "Mila Cheddar y Bacon", precio: 14000, imagen: "/assets/milanesas/mila-cheddar-y-bacon.png", ...guarnicion },
+      { nombre: "Mila Mexicana", precio: 14000, imagen: "/assets/milanesas/mila-mexicana.png", ...guarnicion },
+      { nombre: "Mila Roquefort", precio: 14000, imagen: "/assets/milanesas/mila-roquefort.png", ...guarnicion },
+      { nombre: "Mila a Caballo", precio: 14000, imagen: "/assets/milanesas/mila-a-caballo.png", ...guarnicion },
+      { nombre: "Mila Doble Muzzarella", precio: 14000, imagen: "/assets/milanesas/mila-doble-muzzarella.png", ...guarnicion },
     ],
   },
   {
