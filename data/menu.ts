@@ -119,10 +119,10 @@ export const menu: MenuCategoria[] = [
     id: "milanesas",
     label: "Sanguches de Milanesa",
     items: [
-      { nombre: "Tucumano", descripcion: "Milanesa, jamón, queso, huevo, lechuga, tomate, mostaza", precios: { simple: 15000, doble: 20000, triple: 23500 } },
-      { nombre: "Mila Mexicana", descripcion: "Milanesa, jamón, queso, huevo, criolla, guacamole, picante, lechuga", precios: { simple: 15000, doble: 20000, triple: 23500 } },
-      { nombre: "American Mila", descripcion: "Milanesa, cheddar, bacon, cebolla, lechuga, tomate, huevo", precios: { simple: 15000, doble: 20000, triple: 23500 } },
-      { nombre: "Roquefort", descripcion: "Milanesa, queso roquefort, jamón, huevo, lechuga, tomate", precios: { simple: 15000, doble: 20000, triple: 23500 } },
+      { nombre: "Tucumano", descripcion: "Milanesa, jamón, queso, huevo, lechuga, tomate, mostaza", precios: { simple: 15000, doble: 20000, triple: 23500 }, imagen: "/assets/sanguches-milanesa/tucumano.png" },
+      { nombre: "Mila Mexicana", descripcion: "Milanesa, jamón, queso, huevo, criolla, guacamole, picante, lechuga", precios: { simple: 15000, doble: 20000, triple: 23500 }, imagen: "/assets/sanguches-milanesa/mila-mexicana.png" },
+      { nombre: "American Mila", descripcion: "Milanesa, cheddar, bacon, cebolla, lechuga, tomate, huevo", precios: { simple: 15000, doble: 20000, triple: 23500 }, imagen: "/assets/sanguches-milanesa/american-mila.png" },
+      { nombre: "Roquefort", descripcion: "Milanesa, queso roquefort, jamón, huevo, lechuga, tomate", precios: { simple: 15000, doble: 20000, triple: 23500 }, imagen: "/assets/sanguches-milanesa/roquefort.png" },
     ],
   },
   {
