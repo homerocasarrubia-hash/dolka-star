@@ -44,7 +44,7 @@ export type MenuCategoria = {
   items: MenuItem[];
 };
 
-/** Las milanesas al plato se piden con papas o con ensalada. */
+/** Las milanesas al plato y los saludables se piden con papas o con ensalada. */
 const guarnicion = {
   opciones: ["Papas", "Ensalada"],
   tituloOpciones: "Guarnición",
@@ -192,8 +192,8 @@ export const menu: MenuCategoria[] = [
     id: "saludables",
     label: "Saludables",
     items: [
-      { nombre: "Bife de Pollo a la Plancha", precio: 13500 },
-      { nombre: "Bife de Carne a la Plancha", precio: 13500 },
+      { nombre: "Bife de Pollo a la Plancha", precio: 13500, ...guarnicion },
+      { nombre: "Bife de Carne a la Plancha", precio: 13500, ...guarnicion },
     ],
   },
   {
