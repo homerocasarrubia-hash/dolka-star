@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { activarSonido, prepararSonido, sonar } from '@/lib/alerta'
 import BarraDePantalla from '@/components/BarraDePantalla'
+import ClubPanel from '@/components/ClubPanel'
 import { usePedidosEnVivo } from '@/lib/usePedidosEnVivo'
 import { inicioDelTurnoISO } from '@/lib/turno'
 import { cartaDe, menu, MenuItem } from '@/data/menu'
@@ -188,7 +189,7 @@ function beep() {
 
 export default function MozoPage() {
   const [local, setLocal] = useState<'andalgala' | 'belen'>('andalgala')
-  const [vista, setVista] = useState<'servicio' | 'delivery'>('servicio')
+  const [vista, setVista] = useState<'servicio' | 'delivery' | 'club'>('servicio')
   const [formAbierto, setFormAbierto] = useState(false)
   const [, setTick] = useState(0)
 
@@ -709,7 +710,18 @@ export default function MozoPage() {
               </span>
             )}
           </button>
+          <button
+            onClick={() => setVista('club')}
+            className={`flex-1 py-2.5 rounded text-xs font-black uppercase tracking-widest transition flex items-center justify-center gap-2 ${
+              vista === 'club' ? 'bg-zinc-700 text-white' : 'bg-zinc-900 text-zinc-500 hover:text-zinc-300'
+            }`}
+          >
+            ⭐ Club
+          </button>
         </div>
+
+        {/* Vista: Club (puntos) */}
+        {vista === 'club' && <ClubPanel local={local} />}
 
         {/* Vista: Servicio en mesa */}
         {vista === 'servicio' && (

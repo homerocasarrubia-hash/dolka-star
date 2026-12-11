@@ -74,3 +74,40 @@ model Pedido {
 
   @@unique([local, turno, numero])
 }
+
+/**
+ * Socios del Dolka Club.
+ *
+ * La clave es el WhatsApp ya normalizado (ver `numeroDeWhatsapp`): así "3835
+ * 51-7049" y "+54 9 3835 517049" son la misma persona y no se abren dos
+ * cuentas. `puntos` es el saldo actual; el detalle de cómo se llegó a ese
+ * número está en `ClubMovimiento`.
+ */
+model ClubMiembro {
+  id          Int              @id @default(autoincrement())
+  telefono    String           @unique
+  nombre      String
+  puntos      Int              @default(0)
+  creadoEn    DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
+  movimientos ClubMovimiento[]
+}
+
+/// Cada suma o canje de puntos. `puntos` va con signo: positivo suma, negativo canje.
+model ClubMovimiento {
+  id        Int         @id @default(autoincrement())
+  miembroId Int
+  miembro   ClubMiembro @relation(fields: [miembroId], references: [id])
+  /// "suma" | "canje"
+  tipo      String
+  puntos    Int
+  /// Pesos de la compra que originó la suma (null en un canje).
+  monto     Int?
+  local     String?
+  /// Desde dónde se cargó: "mozo" | "caja".
+  origen    String
+  nota      String?
+  creadoEn  DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([miembroId, creadoEn])
+}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { activarSonido, prepararSonido, sonar } from '@/lib/alerta'
 import BarraDePantalla from '@/components/BarraDePantalla'
+import ClubPanel from '@/components/ClubPanel'
 import { usePedidosEnVivo } from '@/lib/usePedidosEnVivo'
 import { inicioDelTurno } from '@/lib/turno'
 import { numeroDeWhatsapp, pareceCelular } from '@/lib/telefono'
@@ -334,7 +335,7 @@ export default function CajaPage() {
   const [confirmandoArreglo, setConfirmandoArreglo] = useState<number | null>(null)
 
   // ── Pestañas ──
-  const [tab, setTab] = useState<'pedidos' | 'contactos'>('pedidos')
+  const [tab, setTab] = useState<'pedidos' | 'contactos' | 'club'>('pedidos')
 
   // ── Agenda de clientes ──
   const [contactos, setContactos] = useState<Contacto[]>([])
@@ -1519,6 +1520,7 @@ export default function CajaPage() {
           {([
             { id: 'pedidos',   label: '📋 Pedidos' },
             { id: 'contactos', label: '📒 Contactos' },
+            { id: 'club',      label: '⭐ Club' },
           ] as const).map(({ id, label }) => (
             <button
               key={id}
@@ -1592,6 +1594,8 @@ export default function CajaPage() {
         </>)}
 
         {/* ── Contactos ── */}
+        {tab === 'club' && <ClubPanel local={local} />}
+
         {tab === 'contactos' && (
           <div>
             <div className="flex items-center gap-3 mb-4">
