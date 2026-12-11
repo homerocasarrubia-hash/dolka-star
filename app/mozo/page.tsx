@@ -96,7 +96,7 @@ function variantesDeItem(item: MenuItem): { nombre: string; precio: number }[] {
   // cliente, para que la comanda diga lo mismo la tome quien la tome.
   if (item.opciones?.length && item.precio !== undefined) {
     return item.opciones.map(opcion => ({
-      nombre: `Relleno: ${opcion}`,
+      nombre: `${item.tituloOpciones ?? 'Relleno'}: ${opcion}`,
       precio: item.precio as number,
     }))
   }

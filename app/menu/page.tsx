@@ -82,7 +82,7 @@ function opcionesDe(item: MenuItem, esBebida: boolean): Opcion[] {
       etiqueta: opcion,
       nombre: item.nombre,
       precio: item.precio as number,
-      variante: `Relleno: ${opcion}`,
+      variante: `${item.tituloOpciones ?? "Relleno"}: ${opcion}`,
     }));
   }
 
@@ -207,7 +207,7 @@ function ItemCard({
       {eligiendo && opciones.length > 0 && (
         <div className="mx-4 mb-4 border-t border-ink/10 pt-3">
           <p className="font-body text-sm uppercase tracking-wider text-ink/50 mb-2">
-            {item.opciones?.length ? "¿Con qué relleno?" : "¿Cuál agregamos?"}
+            {item.opciones?.length ? (item.preguntaOpciones ?? "¿Con qué relleno?") : "¿Cuál agregamos?"}
           </p>
           <div className="flex flex-wrap gap-2">
             {opciones.map((o) => (

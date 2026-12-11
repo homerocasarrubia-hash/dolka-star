@@ -28,6 +28,10 @@ export type MenuItem = {
    * adentro. Lo elegido viaja hasta la comanda.
    */
   opciones?: string[];
+  /** Cómo se llama lo que se elige en `opciones` (default "Relleno"). Sale en la comanda. */
+  tituloOpciones?: string;
+  /** La pregunta que ve el cliente al elegir (default "¿Con qué relleno?"). */
+  preguntaOpciones?: string;
   etiqueta?: string;  // etiqueta destacada arriba del nombre (ej: "EDICIÓN LIMITADA")
   /** Ruta a la foto del producto (relativa a /public). PNG con fondo transparente. */
   imagen?: string;
@@ -38,6 +42,13 @@ export type MenuCategoria = {
   label: string;
   nota?: string;      // nota de categoría (ej: "por docena", salsas incluidas)
   items: MenuItem[];
+};
+
+/** Las milanesas al plato se piden con papas o con ensalada. */
+const guarnicion = {
+  opciones: ["Papas", "Ensalada"],
+  tituloOpciones: "Guarnición",
+  preguntaOpciones: "¿Con papas o con ensalada?",
 };
 
 export const menu: MenuCategoria[] = [
@@ -119,12 +130,12 @@ export const menu: MenuCategoria[] = [
     label: "Milanesa al Plato",
     nota: "Todas a $14.000",
     items: [
-      { nombre: "Mila Napolitana", precio: 14000 },
-      { nombre: "Mila Cheddar y Bacon", precio: 14000 },
-      { nombre: "Mila Mexicana", precio: 14000 },
-      { nombre: "Mila Roquefort", precio: 14000 },
-      { nombre: "Mila a Caballo", precio: 14000 },
-      { nombre: "Mila Doble Muzzarella", precio: 14000 },
+      { nombre: "Mila Napolitana", precio: 14000, ...guarnicion },
+      { nombre: "Mila Cheddar y Bacon", precio: 14000, ...guarnicion },
+      { nombre: "Mila Mexicana", precio: 14000, ...guarnicion },
+      { nombre: "Mila Roquefort", precio: 14000, ...guarnicion },
+      { nombre: "Mila a Caballo", precio: 14000, ...guarnicion },
+      { nombre: "Mila Doble Muzzarella", precio: 14000, ...guarnicion },
     ],
   },
   {
