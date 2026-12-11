@@ -171,6 +171,7 @@ export const menu: MenuCategoria[] = [
         nombre: "Picada Dolka",
         descripcion: "Variedad de fiambres, 4 quesos, aceitunas, pollo frito, milanesas, lactonesa, barbacoa, tomates cherry",
         precio: 22000,
+        imagen: "/assets/picadas/picada-dolka.png",
       },
     ],
   },
