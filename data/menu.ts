@@ -209,9 +209,9 @@ export const menu: MenuCategoria[] = [
       { nombre: "Aquarius 1/2L", precio: 3500, grupo: "Aguas" },
       { nombre: "Aquarius 1L", precio: 5000, grupo: "Aguas" },
       { nombre: "Limonada", precio: 6000, grupo: "Limonadas" },
-      { nombre: "Brahma / Budweiser / Quilmes (lata)", precio: 7000, grupo: "Cervezas" },
+      { nombre: "Brahma / Budweiser / Quilmes (lata)", precio: 7500, grupo: "Cervezas" },
       { nombre: "Corona Chica", precio: 5000, grupo: "Cervezas" },
-      { nombre: "Corona Grande / Stella Artois / Patagonia", precio: 8000, grupo: "Cervezas Premium" },
+      { nombre: "Corona Grande / Stella Artois / Patagonia", precio: 8500, grupo: "Cervezas Premium" },
       {
         nombre: "Trago",
         descripcion: "Especificar cuál al hacer el pedido",
