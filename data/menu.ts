@@ -192,8 +192,8 @@ export const menu: MenuCategoria[] = [
     id: "saludables",
     label: "Saludables",
     items: [
-      { nombre: "Bife de Pollo a la Plancha", precio: 13500, ...guarnicion },
-      { nombre: "Bife de Carne a la Plancha", precio: 13500, ...guarnicion },
+      { nombre: "Bife de Pollo a la Plancha", precio: 13500, ...guarnicion, imagen: "/assets/saludables/bife-de-pollo.png" },
+      { nombre: "Bife de Carne a la Plancha", precio: 13500, ...guarnicion, imagen: "/assets/saludables/bife-de-carne.png" },
     ],
   },
   {
