@@ -39,6 +39,9 @@ export default function ClubPage() {
               ))}
             </ul>
           )}
+          <p className="font-body text-sm text-ink/60 mt-4">
+            Los puntos solo se canjean para comer en el local.
+          </p>
         </div>
         <div className="mt-6 rounded-lg bg-white p-8 shadow-sm">
           <h2 className="font-display text-2xl text-ink mb-3 uppercase">Cómo funciona</h2>

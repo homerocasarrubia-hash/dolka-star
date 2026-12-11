@@ -1,8 +1,7 @@
 // Premios del Dolka Club.
 //
-// TODO: reemplazar con los premios reales cuando se definan con Fabricio.
-// Mientras la lista esté vacía, el sitio muestra "Premios muy pronto" en vez
-// de inventar algo que después haya que cumplir.
+// Definidos el 11/12/2026 (visitas calculadas con un ticket
+// promedio de $20.000). Los puntos se canjean solo para comer en el local.
 //
 // Cada premio: qué es y cuántos puntos cuesta. Para canjear, en el mozo o la
 // caja se descuentan esos puntos a mano desde la pestaña Club.
@@ -13,4 +12,10 @@ export type Premio = {
   puntos: number;
 };
 
-export const premios: Premio[] = [];
+export const premios: Premio[] = [
+  { nombre: "Pepsi (lata)", puntos: 6500 },
+  { nombre: "Papas comunes", puntos: 6500 },
+  { nombre: "Pollo frito", puntos: 11000 },
+  { nombre: "Hamburguesa simple", puntos: 11000 },
+  { nombre: "Lomo o milanesa simple", puntos: 16000 },
+];
